@@ -33,7 +33,7 @@
 - 组织良好、术语统一、有目录或索引的文件
 - 位于 `resources/`、`archives/`、主要项目正文区的整理笔记
 - 含 `<mark>` 待核对标记、TODO、个人简写、手写补充、版本记录的文件
-- 已由 `ordinote-standardize`、`ordinote-add`、`resenote-*` 整理并审核的笔记
+- 已由 `ordinotarum-standardize`、`ordinotarum-add`、`resenote-*` 整理并审核的笔记
 - 篇幅很短、明显不属于“大量”的文件
 - 无法确认是否由 AI 生成的文件
 
@@ -41,19 +41,19 @@
 
 - 代码、配置文件、脚本、日志
 - 纯数据表格、数据集说明
-- 非 Markdown 文件（pdf、docx、pptx、图片等）；需要时先由 `ordinote-organizer` 的 extract 转为 Markdown
+- 非 Markdown 文件（pdf、docx、pptx、图片等）；需要时先由 `ordinotarum` 的 extract 转为 Markdown
 - 跨文件的知识合并（把多篇笔记整合成一篇新笔记）、补充新知识、翻译、格式转换、文件打包压缩；多文件压缩为一个文件不属于跨文件知识合并，仍由本功能处理
 - 仅删除重复内容、不做语义压缩与要点提炼；此类纯去重请求不属于本功能
-- 仅调整顺序和结构、不改内容；这属于 `ordinote-standardize`
+- 仅调整顺序和结构、不改内容；这属于 `ordinotarum-standardize`
 
 ## 与其他功能的分工
 
 | 功能 | 行为 | 是否改写 | 输出 |
 | --- | --- | --- | --- |
-| ordinote-standardize | 调整顺序与结构 | 不改写 | `-标准化.md` |
+| ordinotarum-standardize | 调整顺序与结构 | 不改写 | `-标准化.md` |
 | compress（本技能） | 删冗余、合并薄节、改写为要点；仅限 AI 生成的大量文件 | 有损改写 | `-压缩版.md` |
 
-`compress` 不负责跨文件的知识合并、补充新知识、翻译、格式转换、代码压缩。需要合并笔记时使用 `ordinote-add`；需要补全内容时使用 `ordinote-enrich`；需要文献补充时使用 `resenote-referize`。
+`compress` 不负责跨文件的知识合并、补充新知识、翻译、格式转换、代码压缩。需要合并笔记时使用 `ordinotarum-add`；需要补全内容时使用 `novacodium-enrich`；需要文献补充时使用 `resenote-referize`。
 
 ---
 

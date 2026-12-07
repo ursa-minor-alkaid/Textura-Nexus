@@ -1,7 +1,7 @@
 <h1 align="center">TexturaNexus: Project Structure & Content Organizer</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.7.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-0.7.1-blue" alt="version">
   <img src="https://img.shields.io/badge/update-2026.12.07-green" alt="update">
 </p>
 
