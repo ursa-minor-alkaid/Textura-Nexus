@@ -1,11 +1,11 @@
 <h1 align="center">TexturaNexus: Project Structure & Content Organizer</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.6.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-0.7.0-blue" alt="version">
   <img src="https://img.shields.io/badge/update-2026.12.07-green" alt="update">
 </p>
 
-依据 PARA 思想整理项目文件夹结构与文件归属，对指定的大批量 AI 生成 Markdown 做语义压缩，并初始化文件追踪记录，维护 Word、PDF、Markdown、HTML 文件的项目文件树与变动记录。
+依据 PARA 思想整理项目文件夹结构与文件归属，对单个笔记内的图片与 svg 引用做归档、重命名与 `<img>` 统一，对指定的大批量 AI 生成 Markdown 做语义压缩，并初始化文件追踪记录，维护 Word、PDF、Markdown、HTML 文件的项目文件树与变动记录。
 
 ## 功能
 
@@ -15,6 +15,7 @@
 | 2 | 内容聚类整理（organize） | 对主要项目下的附属项目与散落文件聚类、分类，重点处理"项目文件夹或其余文件"部分；按逻辑归属、聚类、合理的文件夹嵌套设计结构；输出目标结构树与文件移动对照表，确认后执行移动 | `references/texturanexus-organize.md` |
 | 3 | 内容压缩（compress） | 仅对 AI 生成的大量 Markdown 做语义压缩，通常是 `ai/ai_outputs/` 下尚未审核的长文本；命名规则清晰、内容逻辑清楚、有人工修改审阅痕迹、组织良好的文件默认不处理，用户要求时先询问确认；必须先指定文件与压缩档位（轻度、标准、强力），未指定时先询问；阶段一给出逐节方案，不写文件；阶段二生成压缩版；单文件为 `{原文件名}-压缩版.md`，多文件合并时使用概括名称，原文件只读；代码、公式、表格、数字、引用、`<mark>`、安全警告不压缩 | `references/texturanexus-compress.md` |
 | 4 | 文件追踪（filefollow） | 在项目根创建 `AGENTS.md` 与 `ai/memo-file_track`，写入记录规则与空表；只追踪 Word、PDF、Markdown、HTML 文件，扩展名不区分大小写；每次文件操作前读取 memo 文件树并与实际文件比对，差异补记入表；操作后追加记录并用新文件树覆盖旧文件树；用户要求删除文件时，删除成功后移除该文件相关的全部表格行，不保留删除记录；查询时只读 memo 汇报文件位置、状态与变动；已有内容不覆盖，向已有 `AGENTS.md` 追加规则段须确认 | `references/texturanexus-filefollow.md` |
+| 5 | 图片格式化（imgformat） | 整理单个笔记内的图片与 svg 引用：移动到笔记所在目录的 `assets/images/{笔记序号}-figs` 与 `assets/svgs/{笔记序号}-svgs`；按出现顺序统一命名为 `{笔记序号}-{图片序号}`，svg 与非 svg 连续编号并保留扩展名；引用统一改写为 `<img src="相对引用路径" width = 400px>`；只替换引用，不动缩进与正文；文件缺失、同名冲突、远程链接与目录内无关图片单独汇报；直接执行，不进入两阶段确认 | `references/texturanexus-imgformat.md` |
 
 ## 项目组织标准
 
@@ -68,7 +69,20 @@ Project/
 
 ### 在对话中激活
 
-对模型说"整理这个文件夹"、"检查项目结构"、"把这个项目下的文件归类"、"初始化文件追踪"、"查看文件变动记录"等即可触发对应功能；技能入口与各功能的详细规范见 `SKILL.md` 与 `references/`
+对模型说"整理这个文件夹"、"检查项目结构"、"把这个项目下的文件归类"、"整理这篇笔记的图片链接"、"初始化文件追踪"、"查看文件变动记录"等即可触发对应功能；技能入口与各功能的详细规范见 `SKILL.md` 与 `references/`
+
+### 格式化笔记中的图片引用
+
+对模型说“整理 `note.md` 里的图片链接”即可触发。必须指定单个笔记文件；只说“整理图片”而未给文件时，技能会先询问。
+
+处理结果：
+
+- 非 svg 图片移动到笔记所在目录的 `assets/images/{笔记序号}-figs/`，svg 移动到 `assets/svgs/{笔记序号}-svgs/`；文件夹不存在时新建
+- 图片按笔记内出现顺序命名为 `{笔记序号}-{图片序号}`，svg 与非 svg 共用连续序号，保留原扩展名
+- 引用统一改写为 `<img src="相对引用路径" width = 400px>`，相对路径以笔记文件所在目录为基准
+- 只替换图片引用，引用前的缩进、空格、列表符号与表格结构保持不变；不删除任何文件
+
+笔记序号取文件名第一个 `-` 之前的内容；文件名不含 `-` 时取不含扩展名的完整文件名。文件缺失、同名冲突、远程链接、data URI 与目录内不属于该笔记的图片会单独汇报。项目已初始化 filefollow 时，被改写的 Markdown 会追加一条 `修改` 记录。
 
 ### 压缩 AI 生成的大量文本
 
@@ -106,15 +120,19 @@ Project/
 ## 安全约束
 
 - `structure` 阶段一只新建标准结构要求的文件夹，不移动、重命名、删除、修改任何文件
-- 文件移动、文件删除与压缩写入都必须在用户明确确认后执行
+- 文件移动、文件删除与压缩写入都必须在用户明确确认后执行；imgformat 的图片移动、重命名与引用改写按用户指令直接执行
 - 不主动删除文件；用户明确要求删除文件时，删除成功后由 `filefollow` 清理相关记录
-- 不重命名文件和文件夹；目标位置存在同名文件时暂停并反馈，不覆盖
+- 不重命名文件和文件夹，imgformat 对图片与 svg 的重命名除外；目标位置存在同名文件时暂停并反馈，不覆盖
 - Area 领域分类的评估结论仅作建议，不据此执行拆分、合并或改名
 - `compress` 只处理 AI 生成的大量文件；命名规则清晰、内容逻辑清楚、有人工修改审阅痕迹、组织良好的文件默认不处理
 - 用户要求压缩上述文件时，必须先说明判断依据并询问确认；未确认不得写入压缩版
 - `compress` 必须先确认具体文件与压缩档位，未指定时先询问
 - `compress` 阶段一不写文件；阶段二只新建压缩版，原文件只读，不覆盖同名文件
 - `compress` 不删除或改写代码、公式、表格、数字、引用、`<mark>`、安全警告
+- `imgformat` 只处理用户指定的单个 Markdown 笔记及其本地图片引用；不处理代码块、行内代码、frontmatter 内的引用，不扩大扫描范围
+- `imgformat` 只移动、重命名图片与 svg 并改写图片引用行；不删除文件，不改写正文、标题、列表、表格结构与格式
+- `imgformat` 遇到引用文件缺失、同名冲突、路径无法确定时停止该条并反馈，不覆盖、不猜测、不创建占位文件
+- `imgformat` 改写笔记后，项目已初始化 filefollow 时追加 `修改` 记录并更新文件树；图片与 svg 不属于追踪范围
 - `filefollow` 初始化只创建 `ai/`、`AGENTS.md`、`ai/memo-file_track`，不覆盖、不删除已有内容；向已有 `AGENTS.md` 追加规则段须经确认
 - `filefollow` 只追踪 Word、PDF、Markdown、HTML 文件，扩展名不区分大小写；其他类型不记录、不比较、不出现在文件树中
 - `filefollow` 只记录实际发生的文件操作与操作前比对发现的差异，不补写、不推测；仅新建文件夹不记录
@@ -129,3 +147,4 @@ Project/
 - 结构检查与聚类整理：`references/texturanexus-organize.md`
 - 内容压缩：`references/texturanexus-compress.md`
 - 文件追踪：`references/texturanexus-filefollow.md`
+- 图片格式化：`references/texturanexus-imgformat.md`
