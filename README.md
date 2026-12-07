@@ -1,11 +1,11 @@
 <h1 align="center">TexturaNexus: Project Structure & Content Organizer</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.5.0-blue" alt="version">
-  <img src="https://img.shields.io/badge/update-2026.11.09-green" alt="update">
+  <img src="https://img.shields.io/badge/version-0.6.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/update-2026.12.07-green" alt="update">
 </p>
 
-依据 PARA 思想整理项目文件夹结构与文件归属，对单个文件或选定的多个文件执行保守去重，对指定的大批量 AI 生成 Markdown 做语义压缩，并初始化文件追踪记录，维护 Word、PDF、Markdown、HTML 文件的项目文件树与变动记录。
+依据 PARA 思想整理项目文件夹结构与文件归属，对指定的大批量 AI 生成 Markdown 做语义压缩，并初始化文件追踪记录，维护 Word、PDF、Markdown、HTML 文件的项目文件树与变动记录。
 
 ## 功能
 
@@ -13,9 +13,8 @@
 | - | --- | --- | --- |
 | 1 | 结构检查与初始化（structure） | 确认根 Area 主要文件夹与其下的 Project 附属文件夹；评估 Area 领域分类是否合理（仅建议，不修改）；阶段一按标准结构直接新建 `ai/`、`archives/`、`originals/`、`inbox/`、`assets/`、`resources/` 等文件夹，不移动任何文件；随后给出散落文件的归类意见，移动须确认后执行 | `references/texturanexus-organize.md` |
 | 2 | 内容聚类整理（organize） | 对主要项目下的附属项目与散落文件聚类、分类，重点处理"项目文件夹或其余文件"部分；按逻辑归属、聚类、合理的文件夹嵌套设计结构；输出目标结构树与文件移动对照表，确认后执行移动 | `references/texturanexus-organize.md` |
-| 3 | 内容去重（prune） | 在单个文件内部或选定的多个文件之间识别重复内容；按完全重复、近似重复、包含关系分层判定；阶段一汇报重复组明细与删除方案，不修改文件；阶段二只删除确认过的重复块，保留至少一处，其余内容零改动 | `references/texturanexus-prune.md` |
-| 4 | 内容压缩（compress） | 仅对 AI 生成的大量 Markdown 做语义压缩，通常是 `ai/ai_outputs/` 下尚未审核的长文本；命名规则清晰、内容逻辑清楚、有人工修改审阅痕迹、组织良好的文件默认不处理，用户要求时先询问确认；必须先指定文件与压缩档位（轻度、标准、强力），未指定时先询问；阶段一给出逐节方案，不写文件；阶段二生成压缩版；单文件为 `{原文件名}-压缩版.md`，多文件合并时使用概括名称，原文件只读；代码、公式、表格、数字、引用、`<mark>`、安全警告不压缩 | `references/texturanexus-compress.md` |
-| 5 | 文件追踪（filefollow） | 在项目根创建 `AGENTS.md` 与 `ai/memo-file_track`，写入记录规则与空表；只追踪 Word、PDF、Markdown、HTML 文件，扩展名不区分大小写；每次文件操作前读取 memo 文件树并与实际文件比对，差异补记入表；操作后追加记录并用新文件树覆盖旧文件树；用户要求删除文件时，删除成功后移除该文件相关的全部表格行，不保留删除记录；查询时只读 memo 汇报文件位置、状态与变动；已有内容不覆盖，向已有 `AGENTS.md` 追加规则段须确认 | `references/texturanexus-filefollow.md` |
+| 3 | 内容压缩（compress） | 仅对 AI 生成的大量 Markdown 做语义压缩，通常是 `ai/ai_outputs/` 下尚未审核的长文本；命名规则清晰、内容逻辑清楚、有人工修改审阅痕迹、组织良好的文件默认不处理，用户要求时先询问确认；必须先指定文件与压缩档位（轻度、标准、强力），未指定时先询问；阶段一给出逐节方案，不写文件；阶段二生成压缩版；单文件为 `{原文件名}-压缩版.md`，多文件合并时使用概括名称，原文件只读；代码、公式、表格、数字、引用、`<mark>`、安全警告不压缩 | `references/texturanexus-compress.md` |
+| 4 | 文件追踪（filefollow） | 在项目根创建 `AGENTS.md` 与 `ai/memo-file_track`，写入记录规则与空表；只追踪 Word、PDF、Markdown、HTML 文件，扩展名不区分大小写；每次文件操作前读取 memo 文件树并与实际文件比对，差异补记入表；操作后追加记录并用新文件树覆盖旧文件树；用户要求删除文件时，删除成功后移除该文件相关的全部表格行，不保留删除记录；查询时只读 memo 汇报文件位置、状态与变动；已有内容不覆盖，向已有 `AGENTS.md` 追加规则段须确认 | `references/texturanexus-filefollow.md` |
 
 ## 项目组织标准
 
@@ -69,7 +68,7 @@ Project/
 
 ### 在对话中激活
 
-对模型说"整理这个文件夹"、"检查项目结构"、"把这个项目下的文件归类"、"删除这两篇笔记里的重复内容"、"初始化文件追踪"、"查看文件变动记录"等即可触发对应功能；技能入口与各功能的详细规范见 `SKILL.md` 与 `references/`
+对模型说"整理这个文件夹"、"检查项目结构"、"把这个项目下的文件归类"、"初始化文件追踪"、"查看文件变动记录"等即可触发对应功能；技能入口与各功能的详细规范见 `SKILL.md` 与 `references/`
 
 ### 压缩 AI 生成的大量文本
 
@@ -107,11 +106,10 @@ Project/
 ## 安全约束
 
 - `structure` 阶段一只新建标准结构要求的文件夹，不移动、重命名、删除、修改任何文件
-- 文件移动、文件删除、重复内容删除与压缩写入都必须在用户明确确认后执行
-- 不主动删除文件；`prune` 只删除文件内部的重复内容；用户明确要求删除文件时，删除成功后由 `filefollow` 清理相关记录
+- 文件移动、文件删除与压缩写入都必须在用户明确确认后执行
+- 不主动删除文件；用户明确要求删除文件时，删除成功后由 `filefollow` 清理相关记录
 - 不重命名文件和文件夹；目标位置存在同名文件时暂停并反馈，不覆盖
 - Area 领域分类的评估结论仅作建议，不据此执行拆分、合并或改名
-- `prune` 中任何重复组至少保留一处；执行前核对内容，不一致时停止，不按行号盲删
 - `compress` 只处理 AI 生成的大量文件；命名规则清晰、内容逻辑清楚、有人工修改审阅痕迹、组织良好的文件默认不处理
 - 用户要求压缩上述文件时，必须先说明判断依据并询问确认；未确认不得写入压缩版
 - `compress` 必须先确认具体文件与压缩档位，未指定时先询问
@@ -129,6 +127,5 @@ Project/
 
 - 技能入口与功能索引：`SKILL.md`
 - 结构检查与聚类整理：`references/texturanexus-organize.md`
-- 内容去重：`references/texturanexus-prune.md`
 - 内容压缩：`references/texturanexus-compress.md`
 - 文件追踪：`references/texturanexus-filefollow.md`

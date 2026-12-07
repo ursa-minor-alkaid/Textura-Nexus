@@ -256,7 +256,6 @@
 
 - `structure` 只新建文件夹，不创建文件；需要文件追踪时，在 structure 完成后执行 filefollow 初始化。
 - `organize` 移动文件后，若项目已初始化 filefollow，为其中属于 Word、PDF、Markdown、HTML 的文件逐文件追加记录并更新文件树。
-- `prune` 删除重复内容后，若项目已初始化 filefollow 且被修改的文件属于四类追踪范围，追加一条 `修改` 记录并更新文件树。
 - `compress` 生成压缩版后，若项目已初始化 filefollow，为新生成的 Markdown 文件追加一条 `新建` 记录并更新文件树；原文件未变时不记录。
 - 用户要求删除文件时，由执行删除的操作删除文件；filefollow 在删除成功后清理该文件的全部记录并更新文件树。
 - filefollow 不替代上述功能，只维护追踪记录与文件树。
