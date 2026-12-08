@@ -1,8 +1,8 @@
 <h1 align="center">TexturaNexus: Project Structure & Content Organizer</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.7.1-blue" alt="version">
-  <img src="https://img.shields.io/badge/update-2026.12.07-green" alt="update">
+  <img src="https://img.shields.io/badge/version-0.7.2-blue" alt="version">
+  <img src="https://img.shields.io/badge/update-2026.12.08-green" alt="update">
 </p>
 
 依据 PARA 思想整理项目文件夹结构与文件归属，对单个笔记内的图片与 svg 引用做归档、重命名与 `<img>` 统一，对指定的大批量 AI 生成 Markdown 做语义压缩，并初始化文件追踪记录，维护 Word、PDF、Markdown、HTML 文件的项目文件树与变动记录。
