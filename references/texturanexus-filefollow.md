@@ -257,7 +257,7 @@
 - `structure` 只新建文件夹，不创建文件；需要文件追踪时，在 structure 完成后执行 filefollow 初始化。
 - `organize` 移动文件后，若项目已初始化 filefollow，为其中属于 Word、PDF、Markdown、HTML 的文件逐文件追加记录并更新文件树。
 - `imgformat` 改写笔记中的图片引用后，若项目已初始化 filefollow，为被改写的 Markdown 文件追加一条 `修改` 记录并更新文件树；图片与 svg 不属于四类追踪范围，移动、重命名不记录、不出现在文件树中。
-- `compress` 生成压缩版后，若项目已初始化 filefollow，为新生成的 Markdown 文件追加一条 `新建` 记录并更新文件树；原文件未变时不记录。
+- 外部技能或命令新建 Markdown 文件后，若项目已初始化 filefollow，为新生成的 Markdown 文件追加一条 `新建` 记录并更新文件树；原文件未变时不记录。
 - 用户要求删除文件时，由执行删除的操作删除文件；filefollow 在删除成功后清理该文件的全部记录并更新文件树。
 - filefollow 不替代上述功能，只维护追踪记录与文件树。
 
