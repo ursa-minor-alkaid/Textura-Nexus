@@ -1,7 +1,7 @@
 <h1 align="center">TexturaNexus: Project Structure & Content Organizer</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.7.3-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-0.8.0-blue" alt="version">
   <img src="https://img.shields.io/badge/update-2026.12.09-green" alt="update">
 </p>
 
@@ -14,7 +14,7 @@
 | 1 | 结构检查与初始化（structure） | 确认根 Area 主要文件夹与其下的 Project 附属文件夹；评估 Area 领域分类是否合理（仅建议，不修改）；阶段一按标准结构直接新建 `ai/`、`archives/`、`originals/`、`inbox/`、`assets/`、`resources/` 等文件夹，不移动任何文件；随后给出散落文件的归类意见，移动须确认后执行 | `references/texturanexus-organize.md` |
 | 2 | 内容聚类整理（organize） | 对主要项目下的附属项目与散落文件聚类、分类，重点处理"项目文件夹或其余文件"部分；按逻辑归属、聚类、合理的文件夹嵌套设计结构；输出目标结构树与文件移动对照表，确认后执行移动 | `references/texturanexus-organize.md` |
 | 3 | 文件追踪（filefollow） | 在项目根创建 `AGENTS.md` 与 `ai/memo-file_track`，写入记录规则与空表；只追踪 Word、PDF、Markdown、HTML 文件，扩展名不区分大小写；每次文件操作前读取 memo 文件树并与实际文件比对，差异补记入表；操作后追加记录并用新文件树覆盖旧文件树；用户要求删除文件时，删除成功后移除该文件相关的全部表格行，不保留删除记录；查询时只读 memo 汇报文件位置、状态与变动；已有内容不覆盖，向已有 `AGENTS.md` 追加规则段须确认 | `references/texturanexus-filefollow.md` |
-| 4 | 图片格式化（imgformat） | 整理单个笔记内的图片与 svg 引用：移动到笔记所在目录的 `assets/images/{笔记序号}-figs` 与 `assets/svgs/{笔记序号}-svgs`；按出现顺序统一命名为 `{笔记序号}-{图片序号}`，svg 与非 svg 连续编号并保留扩展名；引用统一改写为 `<img src="相对引用路径" width = 400px>`；只替换引用，不动缩进与正文；文件缺失、同名冲突、远程链接与目录内无关图片单独汇报；直接执行，不进入两阶段确认 | `references/texturanexus-imgformat.md` |
+| 4 | 图片格式化（imgformat） | 整理单个笔记内的图片与 svg 引用：移动到笔记所在目录的 `assets/images/{笔记序号}-figs` 与 `assets/svgs/{笔记序号}-svgs`；按出现顺序统一命名为 `{笔记序号}-{图片序号}`，svg 与非 svg 连续编号并保留扩展名；引用统一改写为 `<img src="相对引用路径" width = {显示宽度}px>`，显示宽度由 `scripts/img_size.py` 读取像素尺寸计算，小图不放大、上限 800px、长图受高度约束；只替换引用，不动缩进与正文；文件缺失、同名冲突、远程链接与目录内无关图片单独汇报；直接执行，不进入两阶段确认 | `references/texturanexus-imgformat.md` |
 
 ## 项目组织标准
 
@@ -65,6 +65,7 @@ Project/
 
 - 将技能目录打包为 zip 后，上传到 Agent 客户端的技能上传/安装界面
 - 或将 zip 直接发送给模型，由模型在客户端安装
+- 打包时需包含 `scripts/`；图片宽度计算脚本仅使用 Python 3 标准库，无需安装第三方依赖
 
 ### 在对话中激活
 
@@ -78,8 +79,20 @@ Project/
 
 - 非 svg 图片移动到笔记所在目录的 `assets/images/{笔记序号}-figs/`，svg 移动到 `assets/svgs/{笔记序号}-svgs/`；文件夹不存在时新建
 - 图片按笔记内出现顺序命名为 `{笔记序号}-{图片序号}`，svg 与非 svg 共用连续序号，保留原扩展名
-- 引用统一改写为 `<img src="相对引用路径" width = 400px>`，相对路径以笔记文件所在目录为基准
+- 引用统一改写为 `<img src="相对引用路径" width = {显示宽度}px>`，相对路径以笔记文件所在目录为基准
 - 只替换图片引用，引用前的缩进、空格、列表符号与表格结构保持不变；不删除任何文件
+
+显示宽度由 `scripts/img_size.py` 读取图片文件头计算，不使用固定值：
+
+| 图片情况 | 显示宽度 |
+| --- | --- |
+| 原生宽度不超过 800px | 按原生宽度显示，不放大 |
+| 原生宽度超过 800px | 压到 800px |
+| 长截图（显示高度超过约 1000px） | 按高度等比缩小，宽度不低于 240px 且不超过原生宽度 |
+| SVG | 按 `width`、`height` 或 `viewBox` 计算为像素 |
+| 尺寸无法解析、脚本不可用 | 回退 400px，并在汇报中单列 |
+
+宽度结果取整到 10 的倍数。脚本只读图片文件头，不修改文件；运行时需要 Python 3。远程链接与 data URI 无法读取尺寸，统一写 400px。
 
 笔记序号取文件名第一个 `-` 之前的内容；文件名不含 `-` 时取不含扩展名的完整文件名。文件缺失、同名冲突、远程链接、data URI 与目录内不属于该笔记的图片会单独汇报。项目已初始化 filefollow 时，被改写的 Markdown 会追加一条 `修改` 记录。
 
@@ -131,3 +144,4 @@ Project/
 - 结构检查与聚类整理：`references/texturanexus-organize.md`
 - 文件追踪：`references/texturanexus-filefollow.md`
 - 图片格式化：`references/texturanexus-imgformat.md`
+- 图片尺寸与宽度计算：`scripts/img_size.py`
